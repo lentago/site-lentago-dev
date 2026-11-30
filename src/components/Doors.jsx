@@ -24,6 +24,11 @@ import { AVAILABILITY_STATE, showRoadmap } from "../config.js";
 
 const gh = "https://github.com/lentago";
 
+// Every link in a door that leaves the page opens in a new tab. The ↗ glyph is
+// the visible cue; this is the same fact for a screen reader, on every such
+// link in this section, so one card never announces it for some links only.
+const newTab = (label) => `${label} (opens in a new tab)`;
+
 // Whether help is available now, derived from the same flag as the nav pill
 // and the contact headline (config.js), so the three can't drift apart.
 const HELP = AVAILABILITY_STATE === "available"
@@ -110,7 +115,8 @@ function Door({ d }) {
         <dd style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
           {d.readiness.map(t => <Tag key={t}>{t}</Tag>)}
           {d.receipt && (
-            <a href={d.receipt.href} target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, fontSize: 11.5, color: "var(--fg2)" }}>
+            <a href={d.receipt.href} target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, fontSize: 11.5, color: "var(--fg2)" }}
+               aria-label={newTab(`receipt: ${d.receipt.label}`)}>
               receipt: {d.receipt.label} ↗
             </a>
           )}
@@ -132,7 +138,7 @@ function Door({ d }) {
             <p style={{ fontSize: 13.5, color: "var(--fg2)", lineHeight: 1.55, margin: "0 0 16px" }}>
               {d.planned.text}{" "}
               <a href={d.planned.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--fg2)", textUnderlineOffset: 3 }}
-                 aria-label={`Tracked: ${d.planned.what}, on GitHub (opens in a new tab)`}>Tracked ↗</a>
+                 aria-label={newTab(`Tracked: ${d.planned.what}, on GitHub`)}>Tracked ↗</a>
             </p>
           </>
         )}
@@ -141,11 +147,12 @@ function Door({ d }) {
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 20px", paddingTop: 4 }}>
         {d.links.map(l => (
           <a key={l.href} href={l.href} style={linkStyle}
-             {...(l.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+             {...(l.internal ? {} : { target: "_blank", rel: "noopener noreferrer", "aria-label": newTab(l.label) })}>
             {l.label} {l.internal ? "→" : "↗"}
           </a>
         ))}
-        <a href={partHref} target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, color: "var(--fg2)" }}>
+        <a href={partHref} target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, color: "var(--fg2)" }}
+           aria-label={newTab(`${p.name || d.part} on GitHub`)}>
           {p.name || d.part} ↗
         </a>
       </div>
@@ -184,7 +191,8 @@ export function Doors() {
 
         <p style={{ fontSize: 13.5, color: "var(--fg2)", margin: "24px 0 0", lineHeight: 1.6, maxWidth: 760 }}>
           The parts behind these doors, and the rest, are in the{" "}
-          <a href={`${gh}/lupinus/blob/main/guide/picker.md`} target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-ink)", textUnderlineOffset: 3 }}>picker in the guide ↗</a>.
+          <a href={`${gh}/lupinus/blob/main/guide/picker.md`} target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-ink)", textUnderlineOffset: 3 }}
+             aria-label={newTab("picker in the guide")}>picker in the guide ↗</a>.
           Everything you adopt runs in accounts you own; we host nothing.
         </p>
       </div>
