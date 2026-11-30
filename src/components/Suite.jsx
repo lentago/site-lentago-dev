@@ -18,26 +18,31 @@ import { showRoadmap } from "../config.js";
 const gh = "https://github.com/lentago";
 const issue = (repo, n) => `${gh}/${repo}/issues/${n}`;
 
-// Tiers copied from lentago/lupinus guide/tiers.md on 2026-10-12. That file is
+// Tiers copied from lentago/lupinus guide/tiers.md on 2026-11-30. That file is
 // the ONLY source of truth for a part's tier; re-copy from it, never decide a
 // tier here. Where it lists two rows for one repo, both are shown with the
 // row's scope. uvularia's row landed in lentago/lupinus#25 (re-copied the same day).
+// "(provisional)" is the registry's own mark (lentago/lupinus#34, 2026-11-02) for a
+// Kit or Platform whose receipt is still pending. Copy the mark with the tier;
+// dropping it claims a readiness the registry has not given. The legend's
+// sentence about it uses the registry's words; change it there first.
 const KIT = "Kit", PLATFORM = "Platform", PATTERN = "Pattern";
+const KIT_P = "Kit (provisional)", PLATFORM_P = "Platform (provisional)";
 
 export const PARTS = {
   monarda:   { role: "campaign page",         tiers: [[KIT]] },
   uvularia:  { role: "records and deadlines", tiers: [[KIT]] },
-  kalmia:    { role: "machine setup",         tiers: [[KIT, "workstations"], [PATTERN, "Proxmox guests"]] },
-  drosera:   { role: "alerts and status",     tiers: [[KIT, "status page"], [PATTERN, "full stack"]] },
+  kalmia:    { role: "machine setup",         tiers: [[KIT_P, "workstations"], [PATTERN, "Proxmox guests"]] },
+  drosera:   { role: "alerts and status",     tiers: [[KIT_P, "status page"], [PATTERN, "full stack"]] },
   betula:    { role: "capture and keep",      tiers: [[PATTERN]] },
   mitchella: { role: "front desk",            tiers: [[PATTERN]] },
-  ledger:    { role: "what you'd lose",       tiers: [[KIT]],
+  ledger:    { role: "what you'd lose",       tiers: [[KIT_P]],
                name: "lock-in ledger", mark: "/lentago-mark-square.svg",
                href: `${gh}/.github/tree/main/fleet-reports/lock-in` },
   epigaea:   { role: "building sensors",      tiers: [[PATTERN]] },
   brasenia:  { role: "lobby screen",          tiers: [[PATTERN]] },
-  solidago:  { role: "cloud you own",         tiers: [[PLATFORM]] },
-  osmunda:   { role: "cloud you own",         tiers: [[KIT, "drills"], [PATTERN, "Kubernetes"]] },
+  solidago:  { role: "cloud you own",         tiers: [[PLATFORM_P]] },
+  osmunda:   { role: "cloud you own",         tiers: [[KIT_P, "drills"], [PATTERN, "Kubernetes"]] },
   claytonia: { role: "AI with receipts",      tiers: [[PATTERN]] },
 };
 
@@ -243,7 +248,9 @@ export function Suite() {
             The chip is the part's tier, which is how much work it takes to stand
             up in your own accounts. A Kit you clone and stand up from the repo
             alone. A Platform takes about a day's work with your own accounts. A
-            Pattern you read and lift pieces from. Tiers come from the{" "}
+            Pattern you read and lift pieces from. A tier marked provisional is
+            one the registry has not yet earned: its receipt is still pending,
+            so treat it as built, not as proven. Tiers come from the{" "}
             <a href="https://github.com/lentago/lupinus/blob/main/guide/tiers.md" target="_blank" rel="noopener noreferrer"
                style={{ color: "var(--color-on-dark)", textUnderlineOffset: 3 }}>tier registry ↗</a>,
             and if it disagrees with this page, it wins.
