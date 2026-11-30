@@ -9,8 +9,14 @@ import { AVAILABILITY_STATE, showRoadmap } from "../config.js";
 // (monarda, uvularia, the lock-in ledger) and their monthly cost come from the
 // lentago/lupinus picker (guide/picker.md). The operations review itself is the
 // hands-on audit from the Bespoke shelf, not a picker row. Tiers are read from
-// PARTS in Suite.jsx, which copies lupinus guide/tiers.md, so the doors and the
-// map can never disagree; a tier is never decided here.
+// PARTS in Suite.jsx, which copies lupinus guide/tiers.md, so a door and the map
+// can never disagree about a tier; a tier is never decided here. A door may add
+// a scope to the tier it reads ("first rung", "lock-in ledger"), never change it.
+// The cost lines and the receipt chips are hand copies of the picker and the
+// tier registry as they stood on 2026-11-30; the footnote under the doors links
+// the picker, and each receipt chip links its receipt. Re-copy them with PARTS.
+// "agent-drilled" is the registry's word for a drill an AI agent ran: the chip
+// says who ran it, so "Ready" is not read as an outside party's verification.
 //
 // Each door keeps what works today apart from what is planned. The "planned"
 // line is projected work and follows the same showRoadmap gate as the map's
@@ -34,11 +40,11 @@ const DOORS = [
     need: "Our website is on a volunteer's account.",
     title: "Move your site to an account you own",
     today: "The campaign-site kit puts up a site your organization owns outright, on your own GitHub Pages, with a donate button that goes straight to your payment processor. Moving a site you already have, with its pages, domain and logins, is hands-on work we do with you.",
-    planned: { text: "A digital-custody audit that lists every account your site and domain depend on.", href: `${gh}/.github/issues/124` },
+    planned: { text: "A digital-custody audit that lists every account your site and domain depend on.", what: "the digital-custody audit", href: `${gh}/.github/issues/124` },
     part: "monarda",
     readiness: tierOf("monarda"),
     cost: "$0 a month on GitHub Pages",
-    receipt: { label: "timed drill, 3 min 01 s", href: `${gh}/monarda/blob/main/receipts/2026-10-12-agent-run.md` },
+    receipt: { label: "agent-drilled, 3 min 01 s", href: `${gh}/monarda/blob/main/receipts/2026-10-12-agent-run.md` },
     links: [
       { label: "Your first kit", href: `${gh}/lupinus/blob/main/guide/first-kit.md` },
     ],
@@ -48,11 +54,11 @@ const DOORS = [
     need: "We can't find our records.",
     title: "Publish your public records",
     today: "One repository from a template holds your minutes, notices, bylaws and policies, with the posting rules beside them. A public “Is it posted?” board shows what went up on time. It runs on a free GitHub account. That first rung is the part with a timed receipt; the later rungs (a branded site, an Ask box, an operator's dashboard) are optional.",
-    planned: { text: "A good-standing check against the state registry, Massachusetts first.", href: `${gh}/.github/issues/122` },
+    planned: { text: "A good-standing check against the state registry, Massachusetts first.", what: "the good-standing check", href: `${gh}/.github/issues/122` },
     part: "uvularia",
-    readiness: ["Kit · first rung"],
+    readiness: tierOf("uvularia").map(t => `${t} · first rung`),
     cost: "$0 a month on GitHub",
-    receipt: { label: "timed drill, 6 min 09 s", href: `${gh}/uvularia/blob/main/receipts/2026-10-12-agent-run-rung1.md` },
+    receipt: { label: "agent-drilled, 6 min 09 s", href: `${gh}/uvularia/blob/main/receipts/2026-10-12-agent-run-rung1.md` },
     links: [
       { label: "See the demo board", href: "https://lentago.github.io/uvularia-demo-records/" },
     ],
@@ -62,7 +68,7 @@ const DOORS = [
     need: "Something's off and we don't know what.",
     title: "Ask for an operations review",
     today: "Send the symptoms and we'll look at what it costs, who owns what, and what you'd lose if a vendor disappeared. You get a one-page report. If you'd rather start on your own, the lock-in ledger is a review you run yourself.",
-    planned: { text: "Scheduled exports of your vendor data into a repository you own, with restores you've practiced.", href: `${gh}/.github/issues/123` },
+    planned: { text: "Scheduled exports of your vendor data into a repository you own, with restores you've practiced.", what: "scheduled exports and restore drills", href: `${gh}/.github/issues/123` },
     part: "ledger",
     readiness: tierOf("ledger").map(t => `${t} · lock-in ledger`),
     cost: "$0 for nonprofits and volunteer-run orgs",
@@ -125,7 +131,8 @@ function Door({ d }) {
             <div style={{ ...factLabel, marginBottom: 6 }}>Planned, not built yet</div>
             <p style={{ fontSize: 13.5, color: "var(--fg2)", lineHeight: 1.55, margin: "0 0 16px" }}>
               {d.planned.text}{" "}
-              <a href={d.planned.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--fg2)", textUnderlineOffset: 3 }}>Tracked ↗</a>
+              <a href={d.planned.href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--fg2)", textUnderlineOffset: 3 }}
+                 aria-label={`Tracked: ${d.planned.what}, on GitHub (opens in a new tab)`}>Tracked ↗</a>
             </p>
           </>
         )}
