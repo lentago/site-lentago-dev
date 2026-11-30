@@ -29,7 +29,7 @@ const issue = (repo, n) => `${gh}/${repo}/issues/${n}`;
 const KIT = "Kit", PLATFORM = "Platform", PATTERN = "Pattern";
 const KIT_P = "Kit (provisional)", PLATFORM_P = "Platform (provisional)";
 
-const PARTS = {
+export const PARTS = {
   monarda:   { role: "campaign page",         tiers: [[KIT]] },
   uvularia:  { role: "records and deadlines", tiers: [[KIT]] },
   kalmia:    { role: "machine setup",         tiers: [[KIT_P, "workstations"], [PATTERN, "Proxmox guests"]] },
