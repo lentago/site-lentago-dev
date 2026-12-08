@@ -8,7 +8,7 @@
 # Docker's only job: package the output into a serving container.
 
 # nginx:latest
-FROM nginx@sha256:84f7876d21d154885f99554d7ae325d8c2213f9169726ea7ab60642f2573a787
+FROM nginx@sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3
 
 # Copy the nginx config (port 8080, /health endpoint, clean URLs)
 COPY nginx.conf /etc/nginx/conf.d/default.conf
